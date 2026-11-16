@@ -2,6 +2,19 @@
 
 This changelog starts from the repository's initial curated release.
 
+## 2026-11-16 — Mid-November models addition & dynamic badge update
+
+### Added
+
+- Added **Adilet Search Reranker (mMiniLMv2)** (`adilet-reranker-mminilm-ru-kk`): multilingual cross-encoder reranker for Russian and Kazakh legislation fine-tuned by Ronen (qb2k) for the Adilet Search legal engine.
+- Added **Kazakh Profanity Classifier (XLM-R)** (`kazakh-profanity-xlmr`): binary profanity and toxicity classifier across Kazakh/Russian Cyrillic and Latin text by kgedt, trained on hand-annotated KazSAnDRA data (test F1 0.962).
+- Added **Saq Bol v3 (Scam Detector)** (`saq-bol-v3`): binary scam and financial fraud classifier for Kazakhstan communications (SMS, messaging, calls) fine-tuned from multilingual-e5-large by team tryHard.
+- Added **Qwen2.5-7B-Instruct KazSTEM LoRA** (`qwen2-5-7b-instruct-kazstem-lora`): domain LoRA adapter for Qwen2.5-7B-Instruct trained on Kazakh school STEM questions (+18.1 accuracy improvement) by Sanim.
+
+### Changed
+
+- Updated `scripts/generate_readme.py` to dynamically reflect the latest catalog verification date in the "Last verified" badge.
+
 ## 2026-11-11 — November 2026 models addition pass
 
 ### Added

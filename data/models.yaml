@@ -2701,6 +2701,176 @@ models:
     last_verified: "2026-11-11"
     added_to_catalog: "2026-11-11"
 
+  - id: adilet-reranker-mminilm-ru-kk
+    name: Adilet Search Reranker (mMiniLMv2)
+    released: "2026-11"
+    section: "Text, NLP, and LLM"
+    description: Multilingual cross-encoder reranker for Russian and Kazakh legislation, fine-tuned from mmarco-mMiniLMv2-L12-H384-v1 on legislation question-article pairs for the Adilet Search legal retrieval engine.
+    tasks:
+      - Embeddings / dense retrieval
+    tier: B
+    kind: task-finetune
+    access: open
+    license: Apache-2.0
+    languages:
+      - kk
+      - ru
+    architecture: Cross-Encoder (mMiniLMv2-L12, 118M params)
+    base_model: cross-encoder/mmarco-mMiniLMv2-L12-H384-v1
+    base_model_id: null
+    derivative_of: null
+    authors:
+      - name: Ronen (qb2k)
+        url: https://github.com/R0onen
+    organization: []
+    params:
+      display: "118M"
+      variants: []
+    storage:
+      value: 0.47
+      unit: GB
+    links:
+      model: https://huggingface.co/qb2k/adilet-reranker-mminilm-ru-kk
+      code: https://github.com/R0onen/adilet-search
+      paper: null
+      project: null
+    metrics:
+      summary: "Evaluated on Kazakhstani legislation question-article reranking benchmarks within Adilet Search pipeline."
+    training:
+      datasets: []
+      summary: "Fine-tuned on paired queries and Kazakhstan legal codex articles using CrossEncoder architecture."
+    kazakh_evidence: Explicit cross-lingual adaptation for Kazakhstan legal retrieval in Kazakh and Russian.
+    last_verified: "2026-11-16"
+    added_to_catalog: "2026-11-16"
+
+  - id: kazakh-profanity-xlmr
+    name: Kazakh Profanity Classifier (XLM-R)
+    released: "2026-11"
+    section: "Text, NLP, and LLM"
+    description: Binary profanity and toxicity classifier for Kazakh product reviews and comments across mixed Kazakh-Russian text in Cyrillic and Latin, fine-tuned from xlm-roberta-base on hand-annotated KazSAnDRA data.
+    tasks:
+      - Text classification
+    tier: B
+    kind: task-finetune
+    access: open
+    license: CC-BY-4.0
+    languages:
+      - kk
+      - ru
+    architecture: XLM-RoBERTa-base (12-layer, 278M params)
+    base_model: FacebookAI/xlm-roberta-base
+    base_model_id: null
+    derivative_of: null
+    authors:
+      - name: kgedt
+        url: https://huggingface.co/kgedt
+    organization: []
+    params:
+      display: "278M"
+      variants: []
+    storage:
+      value: 1.08
+      unit: GB
+    links:
+      model: https://huggingface.co/kgedt/kazakh-profanity-xlmr
+      code: null
+      paper: null
+      project: null
+    metrics:
+      summary: "Reported test set F1 0.962 (precision 0.962, recall 0.962) on 271 hand-labeled reviews; stream-weighted F1 0.890."
+    training:
+      datasets:
+        - issai/kazsandra
+      summary: "Fine-tuned from xlm-roberta-base on hand-annotated product reviews and social comments from KazSAnDRA."
+    kazakh_evidence: Specifically tuned for Kazakh colloquial speech, profanity, and mixed-script text.
+    last_verified: "2026-11-16"
+    added_to_catalog: "2026-11-16"
+
+  - id: saq-bol-v3
+    name: Saq Bol v3 (Scam Detector)
+    released: "2026-11"
+    section: "Text, NLP, and LLM"
+    description: Binary fraud and scam classifier for Kazakhstan SMS, messenger texts, and call transcripts in Kazakh and Russian, fine-tuned from multilingual-e5-large by team tryHard for the Veritas AI Hackathon 2026.
+    tasks:
+      - Text classification
+    tier: B
+    kind: task-finetune
+    access: open
+    license: CC-BY-NC-SA-4.0
+    languages:
+      - kk
+      - ru
+    architecture: Multilingual-E5-Large (560M params)
+    base_model: intfloat/multilingual-e5-large
+    base_model_id: null
+    derivative_of: null
+    authors:
+      - name: Aibar (itsaibarr)
+        url: https://github.com/itsaibarr
+    organization: []
+    params:
+      display: "560M"
+      variants: []
+    storage:
+      value: 1.08
+      unit: GB
+    links:
+      model: https://huggingface.co/itsaibarr/saq-bol-v3
+      code: https://github.com/itsaibarr/saq-bol
+      paper: null
+      project: null
+    metrics:
+      summary: "Evaluated on synthetic and reported Kazakhstan financial scam communications in Kazakh and Russian."
+    training:
+      datasets: []
+      summary: "Fine-tuned from multilingual-e5-large on bilingual Kazakh-Russian scam dialogue and message transcripts."
+    kazakh_evidence: Target-built for detecting local financial fraud in Kazakh language and regional slang.
+    last_verified: "2026-11-16"
+    added_to_catalog: "2026-11-16"
+
+  - id: qwen2-5-7b-instruct-kazstem-lora
+    name: Qwen2.5-7B-Instruct KazSTEM LoRA
+    released: "2026-11"
+    section: "Text, NLP, and LLM"
+    description: Kazakh STEM domain LoRA adapter for Qwen2.5-7B-Instruct, trained on 1,408 school math/physics/chemistry/biology/informatics questions from Kazakh STEM MCQ 2000.
+    tasks:
+      - Large language model
+      - Instruction following
+    tier: B
+    kind: instruction
+    access: open
+    license: Apache-2.0
+    languages:
+      - kk
+    architecture: Qwen2.5-7B + LoRA (r=16, alpha=32)
+    base_model: Qwen/Qwen2.5-7B-Instruct
+    base_model_id: null
+    derivative_of: null
+    authors:
+      - name: Sanim
+        url: https://huggingface.co/Sanim09
+    organization: []
+    params:
+      display: "7B (adapter)"
+      variants: []
+    storage:
+      value: 0.16
+      unit: GB
+    links:
+      model: https://huggingface.co/Sanim09/Qwen2.5-7B-Instruct-KazSTEM-LoRA
+      code: https://github.com/sanim-science/kazakh-stem-mcq-2000
+      paper: null
+      project: null
+    metrics:
+      summary: "Improves test accuracy on Kazakh school STEM questions by +18.1 points over base Qwen2.5-7B-Instruct."
+    training:
+      datasets:
+        - Sanim09/kazakh-stem-mcq-2000
+      summary: "PEFT LoRA fine-tuning on 1,408 multiple-choice STEM questions in Kazakh."
+    kazakh_evidence: Dedicated Kazakh STEM reasoning fine-tuning and evaluation.
+    last_verified: "2026-11-16"
+    added_to_catalog: "2026-11-16"
+
   # ---------------------------------------------------------------------
   # Speech and audio
   # ---------------------------------------------------------------------
