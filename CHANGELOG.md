@@ -2,6 +2,17 @@
 
 This changelog starts from the repository's initial curated release.
 
+## 2026-11-26 — Late-November 2026 models addition pass
+
+### Added
+
+- Added **ISSAI Qwen3.5 4B Kazakh (OptimizedTokenizer)** (`issai-qwen3-5-4b-kazakh-optimized-tokenizer`): ISSAI's updated 4B Kazakh/Russian/English model with a continued BPE tokenizer (+16k kk/ru merges, 1.98x fewer Kazakh tokens) and 8.4B-token continued pretraining.
+- Added **Qolda-AVL 5B (OptimizedTokenizer)** (`qolda-avl-5b-optimized-tokenizer`): updated tri-modal audio-vision-language model pairing the OptimizedTokenizer Qwen3.5-4B chat backbone with a 4x-compressed Whisper audio connector and audio-only LoRA.
+- Added **Tynda-TTS-kk** (`tynda-tts-kk`): five-speaker Kazakh text-to-speech fine-tune of Kyutai Pocket TTS on KazakhTTS2 by Raushan Baisalova.
+- Added **Turkic Line Detector (YOLO11s)** (`turkic-line-detector-yolo11s`): AGPL-3.0 single-class text-line detector trained from scratch across nine Turkic languages (including Kazakh) by Nazarbayev University researchers.
+- Added **e5-kz-skills** (`e5-kz-skills`), **rerank-kz-skills** (`rerank-kz-skills`), and **align-ce-kz** (`align-ce-kz`): trilingual (`kk/ru/en`) bi-encoder and cross-encoder rerankers for Kazakhstan labor-market skill matching (Enbek/hh.kz to ESCO) and university curriculum alignment (EPVO) by Fralet.
+- Added **Kazakh Profanity Classifier (KazRoBERTa, Yerdauit)** (`kazakh-profanity-kazroberta`) and **Kazakh Profanity Detection (XLM-R, karlygaw)** (`karlygaw-kazakh-profanity-xlmr`): two open profanity classifiers trained on KazSAnDRA reviews for Kazakh and mixed Kazakh-Russian moderation.
+
 ## 2026-11-16 — Mid-November models addition & dynamic badge update
 
 ### Added

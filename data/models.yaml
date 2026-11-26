@@ -2871,6 +2871,250 @@ models:
     last_verified: "2026-11-16"
     added_to_catalog: "2026-11-16"
 
+  - id: issai-qwen3-5-4b-kazakh-optimized-tokenizer
+    name: ISSAI Qwen3.5 4B Kazakh (OptimizedTokenizer)
+    released: "2026-11"
+    section: "Text, NLP, and LLM"
+    description: Optimized 4B version of ISSAI Qwen3.5 Kazakh featuring a bilingual Kazakh/Russian vocabulary extension (+16k merges, 1.98x fewer Kazakh tokens and 1.10x fewer Russian tokens than Qwen3.5) and 8.4B-token trilingual continued pretraining, chat-vector merged with Qwen3.5-4B and re-attached vision encoder.
+    tasks: [Large language model, Instruction following]
+    tier: A
+    kind: instruction
+    authors:
+      - name: ISSAI researchers
+        url: null
+    organization:
+      - name: ISSAI, Nazarbayev University
+        url: https://issai.nu.edu.kz/
+    architecture: Qwen3.5-4B (32-layer hybrid Gated DeltaNet + full attention) + Qwen3.5 vision encoder
+    base_model: Qwen/Qwen3.5-4B
+    params:
+      display: "≈4.6B"
+      variants: ["4.25B (base LM)", "≈4.6B (chat + vision)"]
+    storage:
+      value: 9.18
+      unit: GB
+    languages: [kk, ru, en]
+    access: open
+    license: Apache-2.0
+    links:
+      model: https://huggingface.co/issai/Qwen3.5-4B-Kazakh-OptimizedTokenizer
+      paper: null
+      code: null
+      project: https://issai.nu.edu.kz/
+    training:
+      summary: Continued BPE vocabulary extension (+16k kk/ru merges, FVT initialization), embedding-only warmup, and 8.4B-token continued pretraining (kk/ru/en 40/20/40) on issai/Qwen3.5-4B-Base-Kazakh-OptimizedTokenizer, followed by chat-vector merge with Qwen/Qwen3.5-4B, pinning 7 special control/vision tokens, and re-attaching the vision encoder.
+      datasets: []
+    kazakh_evidence: Dedicated Kazakh/Russian continued BPE tokenizer, 8.4B-token continued pretraining, and Qolda language-suite evaluation across 9 Kazakh benchmarks.
+    metrics:
+      summary: "Self-reported Kazakh text average across 9 Qolda benchmarks: 82.08% (vs 80.94% for issai/Qwen3.5-4B-Kazakh and 80.19% for Qwen3.5-4B); KazMMLU 78.4%, OCRBench (kk) 32.0."
+    derivative_of: issai-qwen3-5-kazakh
+    base_model_id: null
+    added_to_catalog: "2026-11-26"
+    last_verified: "2026-11-26"
+    notes: "Pairs with base checkpoint issai/Qwen3.5-4B-Base-Kazakh-OptimizedTokenizer (4.25B params, 9.87GB, created 2026-11-17)."
+
+  - id: e5-kz-skills
+    name: e5-kz-skills
+    released: "2026-11"
+    section: "Text, NLP, and LLM"
+    description: Multilingual bi-encoder fine-tuned from intfloat/multilingual-e5-base to map employer skill phrases from Kazakhstan job boards (Enbek, hh.kz, hh.ru) in Kazakh, Russian, and English onto ESCO skills.
+    tasks: [Embeddings / dense retrieval]
+    tier: A
+    kind: embedding
+    authors:
+      - name: Fralet
+        url: https://huggingface.co/Fralet
+    organization: []
+    architecture: multilingual-e5-base (bi-encoder)
+    base_model: intfloat/multilingual-e5-base
+    params:
+      display: "Not reported"
+      variants: []
+    storage:
+      value: 1.13
+      unit: GB
+    languages: [kk, ru, en]
+    access: open
+    license: "Not reported"
+    links:
+      model: https://huggingface.co/Fralet/e5-kz-skills
+      paper: null
+      code: null
+      project: null
+    training:
+      summary: Fine-tuned with cached multiple-negatives ranking loss and mined hard negatives on 28,599 pairs from Kazakhstan employer skill phrasing and kk/ru ESCO labels.
+      datasets: []
+    kazakh_evidence: Explicitly fine-tuned on Kazakh and Russian Kazakhstan labor-market skill phrases (Enbek, hh.kz) and Kazakh ESCO labels.
+    metrics:
+      summary: "Dev ESCO retrieval: recall@1 0.8643 (vs 0.6787 base), recall@10 0.961, MRR 0.9005."
+    derivative_of: null
+    base_model_id: null
+    added_to_catalog: "2026-11-26"
+    last_verified: "2026-11-26"
+    notes: null
+
+  - id: rerank-kz-skills
+    name: rerank-kz-skills
+    released: "2026-11"
+    section: "Text, NLP, and LLM"
+    description: Cross-encoder second-pass reranker fine-tuned from BAAI/bge-reranker-v2-m3 to rescore top-20 ESCO skill candidates retrieved for Kazakhstan employer skill phrases in Kazakh, Russian, and English.
+    tasks: [Embeddings / dense retrieval]
+    tier: A
+    kind: task-finetune
+    authors:
+      - name: Fralet
+        url: https://huggingface.co/Fralet
+    organization: []
+    architecture: BGE-Reranker-v2-m3 (cross-encoder)
+    base_model: BAAI/bge-reranker-v2-m3
+    params:
+      display: "Not reported"
+      variants: []
+    storage:
+      value: 2.29
+      unit: GB
+    languages: [kk, ru, en]
+    access: open
+    license: "Not reported"
+    links:
+      model: https://huggingface.co/Fralet/rerank-kz-skills
+      paper: null
+      code: null
+      project: null
+    training:
+      summary: Fine-tuned on 317,529 labeled pairs with hard negatives mined from Fralet/e5-kz-skills, split by skill.
+      datasets: []
+    kazakh_evidence: Built for Kazakhstan labor-market skill normalization across Kazakh, Russian, and English ESCO labels.
+    metrics:
+      summary: "Dev skills with e5-kz-skills top-20: recall@1 0.914 (vs 0.863 bi-encoder alone), MRR@20 0.9386."
+    derivative_of: null
+    base_model_id: null
+    added_to_catalog: "2026-11-26"
+    last_verified: "2026-11-26"
+    notes: "Companion second-pass reranker to Fralet/e5-kz-skills."
+
+  - id: align-ce-kz
+    name: align-ce-kz
+    released: "2026-11"
+    section: "Text, NLP, and LLM"
+    description: Cross-encoder fine-tuned from BAAI/bge-reranker-v2-m3 to score how well university disciplines align with educational program learning outcomes across Kazakhstan higher education (EPVO programs).
+    tasks: [Embeddings / dense retrieval]
+    tier: A
+    kind: task-finetune
+    authors:
+      - name: Fralet
+        url: https://huggingface.co/Fralet
+    organization: []
+    architecture: BGE-Reranker-v2-m3 (cross-encoder)
+    base_model: BAAI/bge-reranker-v2-m3
+    params:
+      display: "Not reported"
+      variants: []
+    storage:
+      value: 2.29
+      unit: GB
+    languages: [kk, ru, en]
+    access: open
+    license: "Not reported"
+    links:
+      model: https://huggingface.co/Fralet/align-ce-kz
+      paper: null
+      code: null
+      project: null
+    training:
+      summary: Fine-tuned on 137,866 discipline–outcome pairs with expert alignment ratings from approved Kazakhstan EPVO university programs (2019–2025), split by university.
+      datasets: []
+    kazakh_evidence: Domain-specific cross-encoder trained on Kazakhstan higher-education curriculum alignments across Kazakh, Russian, and English.
+    metrics:
+      summary: "Held-out universities: ROC-AUC 0.75, PR-AUC 0.4762, NDCG@5 0.6295, second-stage F1 0.4897."
+    derivative_of: null
+    base_model_id: null
+    added_to_catalog: "2026-11-26"
+    last_verified: "2026-11-26"
+    notes: null
+
+  - id: kazakh-profanity-kazroberta
+    name: Kazakh Profanity Classifier (KazRoBERTa, Yerdauit)
+    released: "2026-11"
+    section: "Text, NLP, and LLM"
+    description: Binary profanity classifier for Kazakh and mixed Kazakh-Russian product and app reviews, fine-tuned from kaz-roberta-conversational with a two-threshold moderation policy.
+    tasks: [Text classification]
+    tier: A
+    kind: task-finetune
+    authors:
+      - name: Yerdauit
+        url: https://huggingface.co/Yerdauit
+    organization: []
+    architecture: RoBERTa (kaz-roberta-conversational)
+    base_model: kz-transformers/kaz-roberta-conversational
+    params:
+      display: "83M"
+      variants: []
+    storage:
+      value: 333.8
+      unit: MB
+    languages: [kk, ru]
+    access: open
+    license: Apache-2.0
+    links:
+      model: https://huggingface.co/Yerdauit/kazakh-profanity-kazroberta
+      paper: null
+      code: https://github.com/Erdauit/kazakh-profanity-detection
+      project: null
+    training:
+      summary: Fine-tuned for 4 epochs on KazSAnDRA product/app reviews with semi-automatic lexicon + model agreement labeling and manual review of disagreements.
+      datasets:
+        - issai/kazsandra
+    kazakh_evidence: Fine-tuned on a Kazakh conversational RoBERTa backbone specifically for Kazakh and Kazakh-Russian review moderation, including obfuscated spelling evaluation.
+    metrics:
+      summary: "Held-out test (n=930): F1 0.9583 (precision 0.9849, recall 0.9332); obfuscated test F1 0.9172."
+    derivative_of: null
+    base_model_id: kaz-roberta-conversational
+    added_to_catalog: "2026-11-26"
+    last_verified: "2026-11-26"
+    notes: null
+
+  - id: karlygaw-kazakh-profanity-xlmr
+    name: Kazakh Profanity Detection (XLM-R, karlygaw)
+    released: "2026-11"
+    section: "Text, NLP, and LLM"
+    description: Binary profanity classifier for short Kazakh comments and code-switched Kazakh-Russian reviews, fine-tuned from xlm-roberta-base on 6,728 KazSAnDRA examples.
+    tasks: [Text classification]
+    tier: B
+    kind: task-finetune
+    authors:
+      - name: Karlygash
+        url: https://huggingface.co/karlygaw
+    organization: []
+    architecture: XLM-RoBERTa-base
+    base_model: FacebookAI/xlm-roberta-base
+    params:
+      display: "Not reported"
+      variants: []
+    storage:
+      value: 1.13
+      unit: GB
+    languages: [kk]
+    access: open
+    license: MIT
+    links:
+      model: https://huggingface.co/karlygaw/kazakh-profanity-xlmr
+      paper: null
+      code: https://github.com/karlygaw/kazakh-profanity
+      project: https://huggingface.co/spaces/karlygaw/KazProSpace
+    training:
+      summary: Fine-tuned for 3 epochs on 6,728 KazSAnDRA reviews (2,239 positive, 4,489 negative) constructed via profane-root lexicon matching and manual audit.
+      datasets:
+        - issai/kazsandra
+    kazakh_evidence: Explicitly fine-tuned and evaluated on Kazakh KazSAnDRA reviews for Kazakh obscenity and mixed Kazakh-Russian profanity detection.
+    metrics:
+      summary: "Test set (n=999, threshold 0.70): F1 0.936 (precision 0.945, recall 0.928)."
+    derivative_of: null
+    base_model_id: null
+    added_to_catalog: "2026-11-26"
+    last_verified: "2026-11-26"
+    notes: "XLM-R sibling of the earlier KazRoBERTa classifier (karlygaw/kazakh-profanity)."
+
   # ---------------------------------------------------------------------
   # Speech and audio
   # ---------------------------------------------------------------------
@@ -4515,6 +4759,49 @@ models:
     last_verified: "2026-11-11"
     added_to_catalog: "2026-11-11"
 
+  - id: tynda-tts-kk
+    name: Tynda-TTS-kk
+    released: "2026-11"
+    section: "Speech and audio"
+    description: Kazakh text-to-speech fine-tune of Kyutai's 24-layer Pocket TTS teacher model supporting five speakers (three female, two male) and voice prompting from KazakhTTS2.
+    tasks: [Text-to-speech]
+    tier: A
+    kind: speech
+    authors:
+      - name: Raushan Baisalova
+        url: https://huggingface.co/baisalovar
+    organization:
+      - name: University of Waterloo
+        url: null
+    architecture: Pocket TTS (24-layer teacher)
+    base_model: kyutai/pocket-tts
+    params:
+      display: "Not reported"
+      variants: []
+    storage:
+      value: 1.35
+      unit: GB
+    languages: [kk]
+    access: open
+    license: CC-BY-4.0
+    links:
+      model: https://huggingface.co/baisalovar/Tynda-TTS-kk
+      paper: null
+      code: null
+      project: null
+    training:
+      summary: Fine-tuned for 85,000 steps from Kyutai's Pocket TTS on 268.8 hours (134,791 utterances, 5 speakers) of ISSAI KazakhTTS2 with a 4k SentencePiece unigram tokenizer and wav2vec2 CTC forced alignments.
+      datasets:
+        - issai/KazakhTTS
+    kazakh_evidence: Monolingual Kazakh TTS model with dedicated Kazakh SentencePiece vocabulary and KazakhTTS2 training.
+    metrics:
+      summary: "Informal ASR check (20 sample utterances across 5 voices via Kazakh Whisper): 0.2% CER (19/20 transcribed accurately)."
+    derivative_of: null
+    base_model_id: null
+    added_to_catalog: "2026-11-26"
+    last_verified: "2026-11-26"
+    notes: "HF API reports gated=False, though the model card includes extra_gated_prompt acceptable-use terms inherited from kyutai/pocket-tts."
+
   # ---------------------------------------------------------------------
   # Vision, OCR, and multimodal
   # ---------------------------------------------------------------------
@@ -4884,3 +5171,94 @@ models:
     added_to_catalog: "2026-08-19"
     last_verified: "2026-08-22"
     notes: "GitHub repo has no LICENSE file, so license is 'Not reported' rather than guessed. released uses the GitHub repo's creation date (2023-02), not its later push date or the TechRxiv preprint date. The TensorRT .engine export is a format conversion of the same model, not a separate row. storage is the Pytorch checkpoint size ('model size:2.7GB') the README itself reports (vs. 986MB for the TensorRT FP32 export). 2026-08-22: paper link corrected — the old TechRxiv preprint URL (.../articles/preprint/.../22133894) now 404s; replaced with the peer-reviewed IEEE EMBC 2023 publication of the same paper, ranked above the preprint per CONTRIBUTING.md's source-preference order (a working TechRxiv mirror also exists at techrxiv.org/doi/full/10.36227/techrxiv.22133894.v1 if preferred)."
+
+  - id: qolda-avl-5b-optimized-tokenizer
+    name: Qolda-AVL 5B (OptimizedTokenizer)
+    released: "2026-11"
+    section: "Vision, OCR, and multimodal"
+    description: Updated Qolda-AVL 5B tri-modal (audio-vision-language) model pairing ISSAI's Kazakh Whisper encoder and a 4x-compressed audio connector (12.5 tokens/s) with Qwen3.5-4B-Kazakh-OptimizedTokenizer via an audio-only LoRA adapter.
+    tasks: [Audio-vision-language modelling]
+    tier: A
+    kind: multimodal
+    authors:
+      - name: ISSAI researchers
+        url: null
+    organization:
+      - name: ISSAI, Nazarbayev University
+        url: https://issai.nu.edu.kz/
+    architecture: Qwen3.5-4B-Kazakh-OptimizedTokenizer (4.58B) + Whisper-large-v3-turbo encoder (0.64B) + audio connector (13M) + audio-only LoRA (30.5M)
+    base_model: issai/Qwen3.5-4B-Kazakh-OptimizedTokenizer + issai/Qolda-AVL-5B
+    params:
+      display: "5.26B"
+      variants: []
+    storage:
+      value: 10.63
+      unit: GB
+    languages: [kk, ru, en]
+    access: open
+    license: Apache-2.0
+    links:
+      model: https://huggingface.co/issai/Qolda-AVL-5B-OptimizedTokenizer
+      paper: null
+      code: null
+      project: https://issai.nu.edu.kz/qolda/
+    training:
+      summary: Keeps the base chat LM and Whisper encoder frozen; trains a 4x temporal pooling connector (reading layer 18 for speaker cues) and an audio-only LoRA adapter (r=16) active only on audio prompts, preserving bit-identical text and vision outputs.
+      datasets: []
+    kazakh_evidence: Explicitly adapted for Kazakh, Russian, and English text, vision, and speech with dedicated Kazakh benchmarks.
+    metrics:
+      summary: "Stronger text and vision than Qolda-AVL-5B with improved ru/en ASR and speech translation; 2.7 points behind Qolda-AVL-5B on audio QA (SAKURA, SpokenMQA)."
+    derivative_of: qolda-avl
+    base_model_id: issai-qwen3-5-4b-kazakh-optimized-tokenizer
+    added_to_catalog: "2026-11-26"
+    last_verified: "2026-11-26"
+    notes: null
+
+  - id: turkic-line-detector-yolo11s
+    name: Turkic Line Detector (YOLO11s)
+    released: "2026-11"
+    section: "Vision, OCR, and multimodal"
+    description: Single-class YOLO11s text-line detector trained from scratch on handwritten notebooks and synthetic Turkic document pages across nine Turkic languages (Cyrillic and Latin), including Kazakh.
+    tasks: [OCR]
+    tier: B
+    kind: vision
+    authors:
+      - name: Anuar Suleimenov
+        url: null
+      - name: Zhalgasbek Bolatov
+        url: null
+      - name: Aidana Baglanova
+        url: null
+      - name: Anel Kadirbekova
+        url: null
+    organization:
+      - name: Nazarbayev University
+        url: null
+    architecture: Ultralytics YOLO11s (single-class text_line)
+    base_model: null
+    params:
+      display: "9.4M"
+      variants: []
+    storage:
+      value: 38.6
+      unit: MB
+    languages: [kk, ky, uz, tr, az, tt, ba, tk, sah]
+    access: open
+    license: AGPL-3.0
+    links:
+      model: https://huggingface.co/treoa/turkic-line-detector-yolo11s
+      paper: null
+      code: https://huggingface.co/treoa/turkic-ocr-code
+      project: null
+    training:
+      summary: "Two-stage training from scratch (no pretrained weights): stage 1 on 1,557 handwritten notebook pages, stage 2 on 5,473 pages combining handwritten pages and 3,916 synthetic Turkic document pages from treoa/turkic-ocr-generated-data."
+      datasets:
+        - treoa/turkic-ocr-generated-data
+    kazakh_evidence: Explicitly built and evaluated as the line-detection stage for Turkic handwritten/printed OCR across Kazakh and eight other Turkic languages.
+    metrics:
+      summary: "Validation (300 generated pages): IoU@0.50 F1 0.9966, IoU@0.75 F1 0.9922."
+    derivative_of: null
+    base_model_id: null
+    added_to_catalog: "2026-11-26"
+    last_verified: "2026-11-26"
+    notes: "Companion whole-page orchestration wrapper treoa/turkic-ocr-page-pipeline excludes the reader weights and is not listed separately."
