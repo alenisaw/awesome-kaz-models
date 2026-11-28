@@ -4,7 +4,7 @@ Thanks for helping grow this catalog. This document is the policy the generator
 and reviewers hold every submission to. Read it before opening a PR that adds or
 edits `data/models.yaml` — most review feedback traces back to one of the rules
 below. This repository is the sister project of
-[awesome-kaz-datasets](https://github.com/alenisaw/awesome-kaz-datasets) and
+[awesome-kaz-datasets](https://github.com/Allessyer/awesome-kaz-datasets) and
 follows the same generation philosophy.
 
 ## How the repository works
@@ -21,8 +21,13 @@ python scripts/generate_visualizations.py
 python scripts/generate_readme.py
 ```
 
-CI (`.github/workflows/validate.yml`) reruns all three in check mode and fails the
-PR if the committed README/assets don't match what the YAML generates.
+CI checks the generated README, assets and [current catalog analysis](analysis/README.md).
+After editing model data, also rebuild the analysis before committing:
+
+```bash
+python analysis/analyze_models.py
+python analysis/analyze_models.py --check
+```
 
 ## Adding a model
 
@@ -78,7 +83,7 @@ a Kazakh-specific adaptation — never as their own catalog row.
 - API-only proprietary services with no downloadable weights.
 - Hugging Face Space wrappers with no underlying downloadable model.
 - Dataset-only repositories — those belong in
-  [awesome-kaz-datasets](https://github.com/alenisaw/awesome-kaz-datasets).
+  [awesome-kaz-datasets](https://github.com/Allessyer/awesome-kaz-datasets).
 - Tiny personal test/demo repositories with no independent research or
   practical utility.
 - Models whose "Kazakh" relevance is geographical/cultural branding (e.g. a
@@ -201,6 +206,11 @@ a way that implies ranking against other catalog entries. Hugging Face
 download/like counts are volatile snapshots, not intrinsic model properties —
 they are not used as an inclusion criterion and do not appear in the main
 README table.
+
+For each nonempty `metrics.summary`, set `metrics.evidence_kind` using the
+[analysis categories](analysis/README.md#evidence-categories). For a result
+from another evaluation team, also set `metrics.provenance: comparison_report`
+and link that report in `metrics.comparison_source`.
 
 ## Updating an existing entry
 

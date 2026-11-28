@@ -54,12 +54,10 @@ WATCHLIST = [
      "(e.g. `nur-dev/ait-asr`), whose cards remain publicly readable. Could not be "
      "independently re-verified this pass."),
     ("Darmm Kazakh Cyrillic OCR",
-     "A VisionEncoderDecoderModel with real, downloadable safetensors weights (333.9M F32 "
-     "params) exists at `Darmm/darmm-ocr-kazakh-cyrillic-model` and is presumably a Kazakh "
-     "Cyrillic OCR model based on its name and architecture, but the repository carries no "
-     "model card, no license, no stated training data, and no evaluation metrics — there is "
-     "currently no primary-source basis to confirm its architecture details, training "
-     "corpus, or actual OCR performance."),
+     "The [author’s v2 evaluation](https://huggingface.co/Darmm/darmm-ocr-kazakh-vl-3b#evaluation) "
+     "identifies v1 as a TrOCR model for word and line crops. The [v1 weights]"
+     "(https://huggingface.co/Darmm/darmm-ocr-kazakh-cyrillic-model) are public. "
+     "Training-corpus provenance, license terms and a numerical v1 OCR evaluation remain undocumented."),
     ("Kazakh HTR model",
      "A VisionEncoderDecoderModel with real, downloadable safetensors weights (61.6M F32 "
      "params, size consistent with the claimed parameter count) exists at "
@@ -72,8 +70,8 @@ WATCHLIST = [
      "(`TilQazyna/kazakh-morpho-qwen-unified`) has real downloadable weights behind a "
      "manual-approval gate, but its documented base model is internally inconsistent — the "
      "adapter directory name (`qwen_2.5_05B_model`) implies Qwen2.5-0.5B while the model "
-     "card prose states Qwen2.5-4B-Instruct, and `cardData.base_model` is left as the "
-     "unresolved string `qwen` — and no evaluation metrics are published despite an "
+     "card prose states Qwen2.5-4B-Instruct, and the Hub card metadata omit the "
+     "base-model identifier — and no evaluation metrics are published despite an "
      "evaluation-metrics image file being present in the repository."),
 ]
 
@@ -160,6 +158,7 @@ DEFAULT_SKELETON = """<h1 align="center">
 
 <p align="center">
   <a href="#about">About</a> ·
+  <a href="analysis/README.md">Catalog analysis</a> ·
   <a href="#text-nlp-and-llm">Text &amp; NLP</a> ·
   <a href="#speech-and-audio">Speech</a> ·
   <a href="#vision-ocr-and-multimodal">Vision &amp; OCR</a> ·
@@ -406,12 +405,12 @@ def build_badges(models):
         f'<img alt="GitHub Repo stars" '
         f'src="https://img.shields.io/github/stars/{REPO}?style=flat&color=eda100">'
     )
-    last_verified = max((m.get("last_verified") for m in models if m.get("last_verified")), default="2026-11-16")
+    last_verified = max((m.get("last_verified") for m in models if m.get("last_verified")), default="unknown")
     badge_verified = last_verified.replace("-", "--")
     badges = [
         ("Models", str(n), "2a78d6"),
         ("Open weights", f"{open_pct}%25", "2ea44f"),
-        ("Last verified", badge_verified, "1baf7a"),
+        ("Latest entry check", badge_verified, "1baf7a"),
     ]
     parts = [stars] + [
         f'<img alt="{label}" src="https://img.shields.io/badge/{label.replace(" ", "_")}-{value}-{color}">'

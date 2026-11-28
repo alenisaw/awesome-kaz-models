@@ -13,6 +13,46 @@ models:
   # Text, NLP, and LLM
   # ---------------------------------------------------------------------
 
+  - id: tiltype-ai-1-8-1
+    name: TilType AI 1.8.1
+    released: "2026-11"
+    section: "Text, NLP, and LLM"
+    description: Compact autoregressive model for cursor-based word and phrase completion in Kazakh, Russian and English, with a shared tokenizer and a 128-token context window.
+    tasks: [Text generation]
+    tier: B
+    kind: foundation
+    authors:
+      - name: andkz
+        url: https://huggingface.co/andkz
+    organization: []
+    architecture: Decoder-only Transformer (6 layers, hidden size 384, 12 attention heads)
+    base_model: null
+    params:
+      display: "15.23M"
+      variants: []
+    storage:
+      value: 30.46
+      unit: MB
+    languages: [kk, ru, en]
+    access: open
+    license: MIT
+    links:
+      model: https://huggingface.co/andkz/TilType-AI-1.8.1
+      paper: null
+      code: https://huggingface.co/andkz/TilType-AI-1.8.1/blob/main/demo.cjs
+      project: null
+    training:
+      summary: The release credits Kazakh Speech Corpus 2 text for additional training or phrase suggestion evidence. It does not specify the corpus mix for the released checkpoint.
+      datasets: []
+    kazakh_evidence: Kazakh is one of three target languages. The authors publish a Kazakh prefix, three ranked continuations and a script to generate the examples.
+    metrics:
+      summary: null
+    derivative_of: null
+    base_model_id: null
+    added_to_catalog: "2026-11-28"
+    last_verified: "2026-11-28"
+    notes: "The release includes models/writer.fp16 (30,464,006 bytes), a byte-level BPE tokenizer and a WebAssembly decoder. licenses/corpus-sources.md distinguishes candidate-package corpora and document profiles. No quantitative test result is reported."
+
   - id: fasttext-cc-kk-300
     name: fastText Kazakh word vectors (cc.kk.300)
     released: "2018"
@@ -80,20 +120,20 @@ models:
     license: Apache-2.0
     links:
       model: https://huggingface.co/kz-transformers/kaz-roberta-conversational
-      paper: null
+      paper: https://doi.org/10.36227/techrxiv.175942902.25827042/v1
       code: null
       project: null
     training:
-      summary: Trained from scratch with a 52k BPE tokenizer on kz-transformers/multidomain-kazakh-dataset.
-      datasets: []
-    kazakh_evidence: Trained from scratch exclusively on a curated Kazakh multidomain corpus.
+      summary: Pretrained on the Multi-Domain Bilingual Kazakh Dataset and Beeline Kazakhstan customer-support dialogues using a 52k BPE tokenizer.
+      datasets: [kz-transformers/multidomain-kazakh-dataset]
+    kazakh_evidence: The model card documents masked-language pretraining on Kazakh text from multiple domains and customer-support conversations.
     metrics:
       summary: null
     derivative_of: null
     base_model_id: null
     added_to_catalog: "2026-08-19"
-    last_verified: "2026-08-19"
-    notes: null
+    last_verified: "2026-11-28"
+    notes: "The model card links the multidomain dataset and separately names Beeline dialogues as pretraining data."
 
   - id: hplt-bert-base-kk
     name: HPLT BERT Base Kazakh
@@ -250,6 +290,9 @@ models:
       datasets: []
     kazakh_evidence: Explicitly marketed and evaluated as a Kazakh-language adaptation with dedicated Kazakh benchmark scores.
     metrics:
+      evidence_kind: task_score
+      provenance: comparison_report
+      comparison_source: https://arxiv.org/abs/2503.01493
       summary: "KazMMLU accuracy 37.0 in the Sherkala report's zero-shot lm-evaluation-harness comparison (self-reported by that paper, not independently reproduced)."
     derivative_of: null
     base_model_id: null
@@ -292,6 +335,7 @@ models:
       datasets: []
     kazakh_evidence: Kazakh is the primary target language; the tokenizer, continued-pretraining mixture, instruction data, cultural alignment, safety data, and evaluation are all explicitly adapted for Kazakh and Kazakhstan.
     metrics:
+      evidence_kind: task_score
       summary: "Sherkala report zero-shot KazMMLU accuracy: 51.6 for the base Sherkala model and 41.4 for Sherkala-Chat; the report uses lm-evaluation-harness and is not directly comparable with later thinking-mode Qwen3.5/Qolda evaluations."
     derivative_of: null
     base_model_id: null
@@ -412,6 +456,7 @@ models:
       datasets: [kz-transformers/multidomain-kazakh-dataset]
     kazakh_evidence: Explicit tokenizer extension and multi-stage continued pretraining majority-weighted toward Kazakh (59.6% of tokens), with reported per-language perplexity.
     metrics:
+      evidence_kind: evaluation_objective
       summary: "Reported perplexity: Kazakh 25.41, Russian 19.14, English 8.91 (self-reported, not independently verified)."
     derivative_of: null
     base_model_id: null
@@ -454,6 +499,7 @@ models:
       datasets: []
     kazakh_evidence: Dedicated per-language checkpoint produced by extensive continual pretraining on Kazakh text.
     metrics:
+      evidence_kind: evaluation_objective
       summary: "3.38 validation perplexity"
     derivative_of: null
     base_model_id: null
@@ -614,6 +660,7 @@ models:
       datasets: [Darmm/darmm-text-generation-kazakh]
     kazakh_evidence: Kazakh-specific fine-tune with a dedicated Kazakh training dataset.
     metrics:
+      evidence_kind: task_score
       summary: "Card reports RougeL ≈0.109 (self-reported, not independently verified)."
     derivative_of: null
     base_model_id: null
@@ -1338,6 +1385,7 @@ models:
       datasets: []
     kazakh_evidence: "Substantive fine-tune, not a thin wrapper: card reports Kazakh SNLI retrieval R@1 improving from 0.433 to 0.887 and STS-B Pearson from 0.708 to 0.817 over the base model."
     metrics:
+      evidence_kind: task_score
       summary: "Self-reported: Kazakh SNLI R@1 0.887 vs base 0.433; STS-B Pearson 0.817 vs base 0.708."
     derivative_of: null
     base_model_id: null
@@ -1378,6 +1426,7 @@ models:
       datasets: [issai/kazqad, issai/kazqad-retrieval, DarkyMan/powerful-kazakh-dialogue]
     kazakh_evidence: Explicit, sizable Kazakh-specific retrieval fine-tuning dataset with reported evaluation results.
     metrics:
+      evidence_kind: task_score
       summary: "Self-reported: Hits@1 72%, Hits@5 96%, MRR 0.835."
     derivative_of: null
     base_model_id: null
@@ -1536,16 +1585,17 @@ models:
       code: https://github.com/IS2AI/KazParC
       project: https://issai.nu.edu.kz/tilmash/
     training:
-      summary: Fine-tuned NLLB-200-distilled-1.3B on the KazParC parallel corpus for kk/ru/en/tr translation.
-      datasets: []
+      summary: Fine-tuned NLLB-200-distilled-1.3B on both the KazParC and synthetic SynC training partitions for translation between Kazakh, Russian, English and Turkish.
+      datasets: [issai/kazparc]
     kazakh_evidence: Kazakh is one of exactly four central target languages, with dedicated Kazakh-focused MT training and evaluation.
     metrics:
-      summary: "Card claims performance on par with or exceeding Google Translate/Yandex Translate by BLEU/chrF (self-reported, not independently verified)."
+      evidence_kind: task_score
+      summary: "For English to Kazakh the authors report BLEU 0.20 and chrF 0.60 on combined FLoRes dev/devtest, and BLEU 0.21 and chrF 0.60 on KazParC test (0–1 scale)."
     derivative_of: null
     base_model_id: null
     added_to_catalog: "2026-08-19"
-    last_verified: "2026-08-19"
-    notes: "Access requires agreeing to share contact information (HF gating). No explicit license text found on the model page, GitHub repo, or paper; recorded as Not reported. Params filled from null: no safetensors metadata exists (pytorch_model.bin only), but the base architecture's own reported size — and the exact figure independently reported for the derivative Nothingger/kaz-literature-translation fine-tune (1,370,638,336 params per HF API) — gives 1.37B; pytorch_model.bin is 5,491,302,146 bytes, consistent with an FP32 checkpoint of that size."
+    last_verified: "2026-11-28"
+    notes: "The authors identify Tilmash as the parsync checkpoint. FLoRes is used for evaluation. Access requires agreeing to share contact information (HF gating). No explicit license text found on the model page, GitHub repo, or paper; recorded as Not reported. Params filled from null: no safetensors metadata exists (pytorch_model.bin only), but the base architecture's own reported size — and the exact figure independently reported for the derivative Nothingger/kaz-literature-translation fine-tune (1,370,638,336 params per HF API) — gives 1.37B; pytorch_model.bin is 5,491,302,146 bytes, consistent with an FP32 checkpoint of that size."
 
   - id: kazrush-kk-ru
     name: KazRush kk-ru
@@ -1591,7 +1641,7 @@ models:
     name: Llama 3.1 8B kk-ru
     released: "2025-02"
     section: "Text, NLP, and LLM"
-    description: Llama 3.1 8B fine-tuned for bidirectional Russian-Kazakh translation.
+    description: LoRA adapter for bidirectional Russian–Kazakh translation. The 27.3 MB download requires the Llama 3.1 8B base weights.
     tasks: [Machine translation]
     tier: A
     kind: translation
@@ -1600,9 +1650,9 @@ models:
       - name: PolynomeAI
         url: null
     architecture: Llama 3.1
-    base_model: meta-llama/Llama-3.1-8B
+    base_model: unsloth/Meta-Llama-3.1-8B-bnb-4bit
     params:
-      display: "8B"
+      display: "8B base"
       variants: []
     storage:
       value: 27.3
@@ -1624,8 +1674,8 @@ models:
     derivative_of: null
     base_model_id: null
     added_to_catalog: "2026-08-19"
-    last_verified: "2026-08-19"
-    notes: "Correction: the prior note's claim of 'a full merged model, not a LoRA-only release' is wrong — the HF API (checked directly) shows this repo hosts only adapter_config.json + adapter_model.safetensors (~27MB), i.e. a LoRA adapter over unsloth/Meta-Llama-3.1-8B-bnb-4bit per the README, not merged full-model weights. storage reflects the adapter size; params (8B) still describes the resulting base+adapter model size."
+    last_verified: "2026-11-28"
+    notes: "adapter_config.json identifies the Unsloth base checkpoint. Storage is the size of adapter_model.safetensors (27,297,032 bytes)."
 
   - id: sozkz-mgpt-1-3b-translate-kkru
     name: SozKZ mGPT kk-ru translation
@@ -1822,6 +1872,7 @@ models:
       datasets: []
     kazakh_evidence: Tokenizer-extension plus continued pretraining substantially on Kazakh text at every size, with dedicated KazMMLU/KazCulture evaluation reporting consistent gains over the un-adapted Qwen3.5 baseline at every scale.
     metrics:
+      evidence_kind: task_score
       summary: "Self-reported gains over base Qwen3.5 (thinking mode, not independently verified): 4B-Kazakh KazMMLU 72.5->78.5, KazCulture 42.3->55.4; 9B-Kazakh 77.0->83.1 and 49.5->63.4; 35B-A3B-Kazakh 82.6->84.0 and 60.3->68.7."
     derivative_of: null
     base_model_id: null
@@ -1862,6 +1913,9 @@ models:
       datasets: []
     kazakh_evidence: Dedicated tokenizer expansion for Kazakh plus continued pretraining on a predominantly-Kazakh corpus.
     metrics:
+      evidence_kind: task_score
+      provenance: comparison_report
+      comparison_source: https://arxiv.org/abs/2503.01493
       summary: "KazMMLU accuracy 29.5 in the Sherkala report's zero-shot lm-evaluation-harness comparison (reported by that paper, not independently reproduced)."
     derivative_of: null
     base_model_id: null
@@ -1984,6 +2038,7 @@ models:
       datasets: [kz-transformers/multidomain-kazakh-dataset]
     kazakh_evidence: Dedicated Kazakh-only continued pretraining of an experimental small MoE architecture, explicitly documented as base-only (not instruction-tuned).
     metrics:
+      evidence_kind: evaluation_objective
       summary: "Self-reported validation loss 3.35 / perplexity 28.51 over 50 batches on the Kazakh Books validation split (not independently verified)."
     derivative_of: null
     base_model_id: null
@@ -2264,6 +2319,7 @@ models:
       datasets: [stukenov/sozkz-corpus-pretrain-gec-mix-v1, stukenov/sozkz-corpus-synthetic-kk-gec-v1]
     kazakh_evidence: Dedicated Kazakh GEC fine-tune from the same verified stukenov/sozkz family already represented in the catalog (e.g. sozkz-fix-qwen-500m-kk-gec), on an architecture (NLLB) not otherwise used among that author's cataloged entries.
     metrics:
+      evidence_kind: task_score
       summary: "200-example canonical benchmark: Exact Match 44.0%, CER 0.2447, Word F0.5 0.264, Identity Preservation 61.5% (self-reported, not independently verified; a separate 100-example benchmark reports Exact Match 100%, inconsistent with the canonical one)."
     derivative_of: null
     base_model_id: null
@@ -2312,6 +2368,7 @@ models:
       datasets: []
     kazakh_evidence: Dedicated Kazakh morphological engine developed for Kazakh NLP and Apertium translation pairs.
     metrics:
+      evidence_kind: task_score
       summary: "LREC 2014 evaluation: ~90% vocabulary coverage on corpora and high precision on manually verified test sets."
     derivative_of: null
     base_model_id: null
@@ -2352,6 +2409,7 @@ models:
       datasets: [issai/kaznerd]
     kazakh_evidence: Fine-tuned on the KazNERD benchmark and Kazakh academic inquiries, reporting 90.0% micro F1 on held-out test data.
     metrics:
+      evidence_kind: task_score
       summary: "Reported Micro F1: 90.0% (Recall 92.5%, Precision 87.6%) on held-out test split."
     derivative_of: null
     base_model_id: null
@@ -2392,6 +2450,7 @@ models:
       datasets: []
     kazakh_evidence: Trained on 65k Kazakh instruction pairs with reported zero-shot gains on KazMMLU (38.3% vs 27.9% base) and Belebele (39.8% vs 27.2% base).
     metrics:
+      evidence_kind: task_score
       summary: "Reported 38.3% on KazMMLU (Kazakh subjects) and 39.8% on Belebele (kaz_Cyrl)."
     derivative_of: null
     base_model_id: null
@@ -2432,6 +2491,7 @@ models:
       datasets: [Darmm/darmm-kk-retrieval-pairs]
     kazakh_evidence: Dedicated Kazakh retrieval fine-tuning and evaluation on 6,322 Kazakh article title-lead pairs, demonstrating 0.733 MRR@10 and 0.775 Recall@10.
     metrics:
+      evidence_kind: task_score
       summary: "Reported Kazakh retrieval MRR@10 0.733, Recall@10 0.775; cross-lingual kk->ru Accuracy@1 0.668, kk->en 0.918."
     derivative_of: darmm-embedding-multilingual
     base_model_id: null
@@ -2472,6 +2532,7 @@ models:
       paper: null
       project: null
     metrics:
+      evidence_kind: context_only
       summary: "Trained with GRPO execution reward on SQLite query match over 13 domain databases."
     training:
       datasets:
@@ -2515,6 +2576,7 @@ models:
       paper: null
       project: https://correctecor.kz
     metrics:
+      evidence_kind: task_score
       summary: "Reported test F1 87.7% on misspelled words (KEEP/ERROR); 81.2% sentences fully corrected in combination with the bundled lexicon corrector."
     training:
       datasets: []
@@ -2562,6 +2624,7 @@ models:
       paper: null
       project: null
     metrics:
+      evidence_kind: context_only
       summary: "Submitted to WMT26 General MT shared task constrained track for English-to-Kazakh translation."
     training:
       datasets: []
@@ -2603,6 +2666,7 @@ models:
       paper: null
       project: null
     metrics:
+      evidence_kind: resource_metric
       summary: "93.45% vocabulary reduction (250,002 to 16,384 tokens) yielding 42.14% parameter reduction (567.8M to 328.5M params)."
     training:
       datasets:
@@ -2650,6 +2714,7 @@ models:
       paper: null
       project: null
     metrics:
+      evidence_kind: context_only
       summary: "Evaluated on custom Kazakh instruction benchmark with comparative analysis against base Qwen3.5-2B."
     training:
       datasets: []
@@ -2692,6 +2757,7 @@ models:
       paper: null
       project: null
     metrics:
+      evidence_kind: context_only
       summary: "Adapts base LFM3 (which misidentifies Kazakh) to reliably respond in grammatical Kazakh."
     training:
       datasets:
@@ -2735,6 +2801,7 @@ models:
       paper: null
       project: null
     metrics:
+      evidence_kind: context_only
       summary: "Evaluated on Kazakhstani legislation question-article reranking benchmarks within Adilet Search pipeline."
     training:
       datasets: []
@@ -2777,6 +2844,7 @@ models:
       paper: null
       project: null
     metrics:
+      evidence_kind: task_score
       summary: "Reported test set F1 0.962 (precision 0.962, recall 0.962) on 271 hand-labeled reviews; stream-weighted F1 0.890."
     training:
       datasets:
@@ -2820,6 +2888,7 @@ models:
       paper: null
       project: null
     metrics:
+      evidence_kind: context_only
       summary: "Evaluated on synthetic and reported Kazakhstan financial scam communications in Kazakh and Russian."
     training:
       datasets: []
@@ -2862,6 +2931,7 @@ models:
       paper: null
       project: null
     metrics:
+      evidence_kind: task_score
       summary: "Improves test accuracy on Kazakh school STEM questions by +18.1 points over base Qwen2.5-7B-Instruct."
     training:
       datasets:
@@ -2906,6 +2976,7 @@ models:
       datasets: []
     kazakh_evidence: Dedicated Kazakh/Russian continued BPE tokenizer, 8.4B-token continued pretraining, and Qolda language-suite evaluation across 9 Kazakh benchmarks.
     metrics:
+      evidence_kind: task_score
       summary: "Self-reported Kazakh text average across 9 Qolda benchmarks: 82.08% (vs 80.94% for issai/Qwen3.5-4B-Kazakh and 80.19% for Qwen3.5-4B); KazMMLU 78.4%, OCRBench (kk) 32.0."
     derivative_of: issai-qwen3-5-kazakh
     base_model_id: null
@@ -2946,6 +3017,7 @@ models:
       datasets: []
     kazakh_evidence: Explicitly fine-tuned on Kazakh and Russian Kazakhstan labor-market skill phrases (Enbek, hh.kz) and Kazakh ESCO labels.
     metrics:
+      evidence_kind: task_score
       summary: "Dev ESCO retrieval: recall@1 0.8643 (vs 0.6787 base), recall@10 0.961, MRR 0.9005."
     derivative_of: null
     base_model_id: null
@@ -2986,6 +3058,7 @@ models:
       datasets: []
     kazakh_evidence: Built for Kazakhstan labor-market skill normalization across Kazakh, Russian, and English ESCO labels.
     metrics:
+      evidence_kind: task_score
       summary: "Dev skills with e5-kz-skills top-20: recall@1 0.914 (vs 0.863 bi-encoder alone), MRR@20 0.9386."
     derivative_of: null
     base_model_id: null
@@ -3026,6 +3099,7 @@ models:
       datasets: []
     kazakh_evidence: Domain-specific cross-encoder trained on Kazakhstan higher-education curriculum alignments across Kazakh, Russian, and English.
     metrics:
+      evidence_kind: task_score
       summary: "Held-out universities: ROC-AUC 0.75, PR-AUC 0.4762, NDCG@5 0.6295, second-stage F1 0.4897."
     derivative_of: null
     base_model_id: null
@@ -3067,6 +3141,7 @@ models:
         - issai/kazsandra
     kazakh_evidence: Fine-tuned on a Kazakh conversational RoBERTa backbone specifically for Kazakh and Kazakh-Russian review moderation, including obfuscated spelling evaluation.
     metrics:
+      evidence_kind: task_score
       summary: "Held-out test (n=930): F1 0.9583 (precision 0.9849, recall 0.9332); obfuscated test F1 0.9172."
     derivative_of: null
     base_model_id: kaz-roberta-conversational
@@ -3108,6 +3183,7 @@ models:
         - issai/kazsandra
     kazakh_evidence: Explicitly fine-tuned and evaluated on Kazakh KazSAnDRA reviews for Kazakh obscenity and mixed Kazakh-Russian profanity detection.
     metrics:
+      evidence_kind: task_score
       summary: "Test set (n=999, threshold 0.70): F1 0.936 (precision 0.945, recall 0.928)."
     derivative_of: null
     base_model_id: null
@@ -3168,12 +3244,54 @@ models:
       datasets: []
     kazakh_evidence: Kazakh is one of five central fine-tuning languages, with dedicated training volumes and Common Voice, FLEURS, and internal evaluations; the 600M Large CTC variant reports Kazakh WER of 13.8%, 4.4%, and 15.8% on those test sets, respectively.
     metrics:
+      evidence_kind: task_score
       summary: "Reported Kazakh WER for the 600M Large CTC model: 13.8% on Common Voice, 4.4% on FLEURS, and 15.8% on an internal in-the-wild test set; the 220M CTC model reports 17.2%, 5.2%, and 18.8%, respectively."
     derivative_of: null
     base_model_id: null
     added_to_catalog: "2026-08-23"
     last_verified: "2026-08-23"
     notes: "The release date follows the public Hugging Face artifact's 2026-07-14 creation timestamp; the official GitHub news page labels the release 2026/06. Storage is the approximate size of the 600M large_ctc PyTorch checkpoint (2,341,592,643 bytes), while the main model link documents all four family variants. MLX ports are format conversions and are not cataloged as separate models."
+
+  - id: gigaam-multilingual-v2
+    name: GigaAM Multilingual v2
+    released: "2026-11"
+    section: "Speech and audio"
+    description: Speech recognition family for 21 languages, including Kazakh, with separate raw and formatted transcript heads and both full-context and streaming inference.
+    tasks: [Automatic speech recognition]
+    tier: B
+    kind: speech
+    authors: []
+    organization:
+      - name: AI SAGE
+        url: https://huggingface.co/ai-sage
+    architecture: Zapformer encoder with dual RNN-T heads
+    base_model: null
+    params:
+      display: "776M (RNN-T)"
+      variants: [ssl, rnnt]
+    storage:
+      value: 1.575
+      unit: GB
+    languages: [ru, en, kk, ky, uz, be, fr, es, ba, ka, hy, ro, tk, az, tg, de, it, nl, pl, pt, tt]
+    access: open
+    license: MIT
+    links:
+      model: https://huggingface.co/ai-sage/GigaAM-Multilingual-v2
+      paper: null
+      code: https://github.com/salute-developers/GigaAM
+      project: null
+    training:
+      summary: The model card reports self-supervised pretraining on 10 million hours of audio and supervised training on 155,000 hours of speech across languages.
+      datasets: []
+    kazakh_evidence: The release supports explicit Kazakh language selection and its evaluation table reports separate Kazakh scores in full-context and streaming modes.
+    metrics:
+      evidence_kind: task_score
+      summary: "The authors report Kazakh WER of 3.95% with full context and 5.75% with 640 ms streaming, both with automatic language selection. The model card does not identify the test set, split or number of utterances."
+    derivative_of: null
+    base_model_id: null
+    added_to_catalog: "2026-11-28"
+    last_verified: "2026-11-28"
+    notes: "The v2 weights were released on November 27. Storage is for the 1,574,765,402-byte model.safetensors on main (RNN-T revision). The earlier GigaAM Multilingual entry covers the five-language CTC family."
 
   - id: saida-kazakh-asr
     name: SAIDA Kazakh ASR
@@ -3386,6 +3504,7 @@ models:
       datasets: []
     kazakh_evidence: Dedicated Mono-35-kk Kazakh keyword-spotting model trained on Kazakh-specific speech-command data.
     metrics:
+      evidence_kind: task_score
       summary: "Reported Kazakh test-set accuracy of 98.57% for the multilingual model, per project documentation."
     derivative_of: null
     base_model_id: null
@@ -3468,6 +3587,7 @@ models:
       datasets: []
     kazakh_evidence: Independent community fine-tune of XLSR-53 specifically for Kazakh CTC ASR.
     metrics:
+      evidence_kind: task_score
       summary: "Reported test WER of 19.65% on the Kazakh Speech Corpus v1.1 test partition, per the model card."
     derivative_of: null
     base_model_id: null
@@ -3508,6 +3628,7 @@ models:
       datasets: []
     kazakh_evidence: Dedicated Kazakh-only Whisper fine-tune.
     metrics:
+      evidence_kind: task_score
       summary: "Reported 15.36% WER on the KSC2 test set, per the model card."
     derivative_of: null
     base_model_id: null
@@ -3548,6 +3669,7 @@ models:
       datasets: []
     kazakh_evidence: Dedicated Kazakh-only full fine-tune of Whisper large-v3.
     metrics:
+      evidence_kind: task_score
       summary: "Reported 10.62% WER on the ISSAI KSC test set, per the model card."
     derivative_of: null
     base_model_id: null
@@ -3588,6 +3710,7 @@ models:
       datasets: []
     kazakh_evidence: Dedicated Kazakh-only full fine-tune of Whisper large-v3-turbo.
     metrics:
+      evidence_kind: task_score
       summary: "Reported 11.80% WER on FLEURS Kazakh test and 8.73% WER on an internal 5,000-example test set, per the model card."
     derivative_of: null
     base_model_id: null
@@ -3625,15 +3748,16 @@ models:
       project: null
     training:
       summary: Trained on the train partition of issai/Kazakh_Speech_Corpus_2 (≈1,000 hours).
-      datasets: []
+      datasets: [issai/Kazakh_Speech_Corpus_2]
     kazakh_evidence: Dedicated Kazakh-only Whisper-turbo fine-tune, extended by a bilingual kk/ru LoRA adapter.
     metrics:
+      evidence_kind: task_score
       summary: "Reported 9.16% WER on the KSC2 test partition, per the model card."
     derivative_of: null
     base_model_id: null
     added_to_catalog: "2026-08-19"
-    last_verified: "2026-08-19"
-    notes: "A second model, abilmansplus/whisper-turbo-kaz-rus-v1, is a PEFT/LoRA adapter on this base model for combined Kazakh+Russian transcription — treated as the same family, not a separate row. Its verified training data is issai/Kazakh_Speech_Corpus_2 only."
+    last_verified: "2026-11-28"
+    notes: "Linked the training partition named in the model card. A second model, abilmansplus/whisper-turbo-kaz-rus-v1, is a PEFT/LoRA adapter on this base model for combined Kazakh+Russian transcription — treated as the same family, not a separate row. Its verified training data is issai/Kazakh_Speech_Corpus_2 only."
 
   - id: kazakh-omni-asr-ctc
     name: Kazakh Omni ASR CTC (nileq)
@@ -3708,6 +3832,7 @@ models:
       datasets: []
     kazakh_evidence: Kazakh is one of two central target languages, with a dedicated Kazakh/Cyrillic CTC head and Kazakh-specific evaluation (KazMix-3).
     metrics:
+      evidence_kind: task_score
       summary: "Reported 50.71% gated WER and 86.78% detection balanced accuracy on Kazakh three-speaker test sets, per the model card."
     derivative_of: null
     base_model_id: null
@@ -3748,6 +3873,7 @@ models:
       datasets: []
     kazakh_evidence: Every model in the family is trained from scratch exclusively on Kazakh speech data.
     metrics:
+      evidence_kind: task_score
       summary: "Reported 21.28% WER / 12.80% CER for the 70M v2 model, per its model card."
     derivative_of: null
     base_model_id: null
@@ -3798,6 +3924,7 @@ models:
       datasets: []
     kazakh_evidence: Dedicated Kazakh-only TTS project with a Kazakh-only training corpus.
     metrics:
+      evidence_kind: task_score
       summary: "Original 2021 listening study (50 native listeners per speaker, 50 held-out sentences): Tacotron 2 MOS 4.535 ± 0.049 for female F1 and 4.144 ± 0.063 for male M1; Transformer MOS 4.436 ± 0.057 and 3.907 ± 0.076, respectively. Comparisons are valid within that study only."
     derivative_of: null
     base_model_id: null
@@ -3838,6 +3965,7 @@ models:
       datasets: []
     kazakh_evidence: Dedicated Kazakh-only emotional TTS corpus and model.
     metrics:
+      evidence_kind: task_score
       summary: "The 2024 paper reports synthesized-speech MOS of 3.55 (female F1), 3.51 (male M1), and 3.57 (male M2), with average mel-cepstral distortion of 6.02, 7.67, and 7.24, respectively; 64 people participated in the subjective evaluation."
     derivative_of: null
     base_model_id: null
@@ -3884,6 +4012,7 @@ models:
       datasets: []
     kazakh_evidence: The underlying acoustic/vocoder model is trained exclusively on Kazakh speech data; other Turkic languages are reached only via transliteration onto this Kazakh-trained model.
     metrics:
+      evidence_kind: task_score
       summary: "The 2023 subjective survey reports Kazakh MOS 4.18, comprehensibility 97%, and intelligibility 80%, based on 151 Kazakh raters; its protocol differs from the KazakhTTS and KazEmoTTS studies."
     derivative_of: null
     base_model_id: null
@@ -4042,6 +4171,7 @@ models:
       datasets: []
     kazakh_evidence: Whisper-small fine-tune trained specifically on a Kazakh speech-transcript dataset; the model card states Kazakh as the primary language, with weak Russian/English performance as a side effect of the base model.
     metrics:
+      evidence_kind: task_score
       summary: "Reported 17.10% WER on the Kazakh FLEURS test set and 36.05% WER on the ISSAI KSC2 in-domain test set, per the model card."
     derivative_of: null
     base_model_id: null
@@ -4163,6 +4293,7 @@ models:
       datasets: []
     kazakh_evidence: Dedicated fine-tune of the t3 transformer specifically for Kazakh Cyrillic voice synthesis, trained on 183.7h of Kazakh speech.
     metrics:
+      evidence_kind: task_score
       summary: "Median CER 7.4%, mean CER 10.2% via round-trip Whisper-large-v3 transcription on FLEURS-kk (n=60), per the model card."
     derivative_of: null
     base_model_id: null
@@ -4203,6 +4334,7 @@ models:
       datasets: []
     kazakh_evidence: Dedicated LLM-component fine-tune of CosyVoice3 trained specifically on roughly 500k Kazakh audio clips.
     metrics:
+      evidence_kind: task_score
       summary: "Round-trip WER (Whisper-large-v3, kk) of 37.6% mean at the selected checkpoint vs. 43.6% at the final step, per the model card."
     derivative_of: null
     base_model_id: null
@@ -4283,6 +4415,7 @@ models:
       datasets: [issai/KazakhTTS]
     kazakh_evidence: Dedicated LoRA fine-tune of VoxCPM for Kazakh TTS trained on 66.1h of ISSAI's KazakhTTS corpus, with explicit Kazakh Cyrillic phoneme support.
     metrics:
+      evidence_kind: training_objective
       summary: "loss/diff ~0.644, loss/stop ~0.004 at end of training, per the model card (no WER/CER reported)."
     derivative_of: null
     base_model_id: null
@@ -4367,6 +4500,7 @@ models:
       datasets: [KRASR/kazakh-russian-asr-dataset]
     kazakh_evidence: Dedicated full fine-tune on a purpose-built Kazakh-Russian code-switching ASR dataset, with separate Kazakh-only and Russian-only evaluation splits reported.
     metrics:
+      evidence_kind: task_score
       summary: "Test-MIXED: WER 55.81%/CER 32.19% (beam3); Test-KK (Kazakh-only): WER 53.93%; FLEURS-kk: WER 76.09% — vs. Whisper-Small baseline WER 82.56%/CER 92.54% (self-reported, not independently verified)."
     derivative_of: null
     base_model_id: null
@@ -4407,6 +4541,7 @@ models:
       datasets: [InflexionLab/ISSAI-KSC2-Structured]
     kazakh_evidence: Dedicated LoRA fine-tune of a foundation ASR model on roughly 1,200 hours of domain-diverse Kazakh speech, with a formal model-index WER result on ISSAI KSC2.
     metrics:
+      evidence_kind: task_score
       summary: "22% WER / 9.6% CER on ISSAI_KSC2 test; 17.6% WER / 4.25% CER on farabi-lab/kazakh-stt (self-reported, not independently verified)."
     derivative_of: null
     base_model_id: null
@@ -4447,6 +4582,7 @@ models:
       datasets: [farabi-lab/kazakh-stt]
     kazakh_evidence: Dedicated full fine-tune of Whisper-small on a 142k-sample Kazakh ASR dataset.
     metrics:
+      evidence_kind: evaluation_objective
       summary: "Final eval loss 0.0776; no WER explicitly reported despite a metrics:[wer] tag in cardData."
     derivative_of: null
     base_model_id: null
@@ -4487,6 +4623,7 @@ models:
       datasets: [issai/Kazakh_Speech_Corpus_2, google/fleurs]
     kazakh_evidence: Explicit training on ISSAI KSC2 and FLEURS kk_kz with published WER/CER evaluation.
     metrics:
+      evidence_kind: task_score
       summary: "Reported FLEURS (kk_kz) test WER 12.78%, CER 4.88% with KenLM beam-1000."
     derivative_of: null
     base_model_id: null
@@ -4527,6 +4664,7 @@ models:
       paper: null
       project: null
     metrics:
+      evidence_kind: task_score
       summary: "Reported FLEURS kk test WER 9.14% (best among open models tested); KSC2 mixed kk-ru test WER 11.19%."
     training:
       datasets:
@@ -4620,6 +4758,7 @@ models:
       paper: null
       project: null
     metrics:
+      evidence_kind: task_score
       summary: "Reported 16.4% WER on held-out Kazakh validation sentences using Whisper ASR scoring; 1.1x–3.1x real-time speedup on CPU."
     training:
       datasets:
@@ -4662,6 +4801,7 @@ models:
       paper: null
       project: null
     metrics:
+      evidence_kind: task_score
       summary: "Reported FLEURS kk_kz test WER 8.51%, CER 2.22%; KSC2 full test WER 14.34%, CER 4.60% (read speech 9.0% WER, TV news 8.6% WER)."
     training:
       datasets:
@@ -4706,6 +4846,7 @@ models:
       paper: null
       project: null
     metrics:
+      evidence_kind: resource_metric
       summary: "Streaming latency ~0.1s to first audio; capable of ~32 concurrent real-time streams per H100 GPU."
     training:
       datasets:
@@ -4719,16 +4860,16 @@ models:
     name: Qwen3-ASR-0.6B Kazakh
     released: "2026-11"
     section: "Speech and audio"
-    description: Compact 600M speech recognition model fine-tuned from Qwen3-ASR on ~960k Kazakh speech utterances across ISSAI KSC2, Alfarabi STT, and NCSpeech corpora.
+    description: Kazakh speech recognizer fine-tuned from Qwen3-ASR-0.6B on three speech corpora, producing lowercase Cyrillic transcripts.
     tasks:
       - Automatic speech recognition
-    tier: B
+    tier: A
     kind: speech
-    access: open
+    access: gated
     license: CC-BY-NC-4.0
     languages:
       - kk
-    architecture: Qwen3-ASR (Conformer-Transformer encoder-decoder, 0.6B)
+    architecture: Qwen3-ASR
     base_model: Qwen/Qwen3-ASR-0.6B
     base_model_id: null
     derivative_of: null
@@ -4737,7 +4878,7 @@ models:
         url: https://huggingface.co/ai4kazakh
     organization: []
     params:
-      display: "600M"
+      display: "782M"
       variants: []
     storage:
       value: 1.5
@@ -4748,16 +4889,18 @@ models:
       paper: null
       project: null
     metrics:
-      summary: "Trained on 958,337 utterances across ISSAI KSC2 (627k), Alfarabi STT (173k), and NCSpeech (156k)."
+      evidence_kind: task_score
+      summary: "The model card reports WER 12.92% and CER 4.27% on the ISSAI KSC2 test split (9,351 clips), and WER 9.67% and CER 2.56% on Alfarabi STT test (30,638 clips). Both reference and prediction are lowercased and stripped of fillers."
     training:
       datasets:
         - issai/Kazakh_Speech_Corpus_2
         - farabi-lab/kazakh-stt
         - NCSpeech/YO-CPT-kk
-      summary: "Fine-tuned on normalized lowercase Kazakh Cyrillic speech across three public Kazakh speech corpora."
+      summary: "Fine-tuned on 958,337 utterances from ISSAI KSC2 (627,824), Alfarabi STT (173,610), and NCSpeech (156,903) using normalized lowercase Cyrillic transcripts."
     kazakh_evidence: Comprehensive multi-corpus Kazakh training with 958k native speech utterances.
-    last_verified: "2026-11-11"
+    last_verified: "2026-11-28"
     added_to_catalog: "2026-11-11"
+    notes: "Hugging Face requires acceptance of the access conditions and reports 782,426,112 parameters in the checkpoint. The model card lists training counts and test scores separately."
 
   - id: tynda-tts-kk
     name: Tynda-TTS-kk
@@ -4795,6 +4938,7 @@ models:
         - issai/KazakhTTS
     kazakh_evidence: Monolingual Kazakh TTS model with dedicated Kazakh SentencePiece vocabulary and KazakhTTS2 training.
     metrics:
+      evidence_kind: task_score
       summary: "Informal ASR check (20 sample utterances across 5 voices via Kazakh Whisper): 0.2% CER (19/20 transcribed accurately)."
     derivative_of: null
     base_model_id: null
@@ -4838,15 +4982,16 @@ models:
       project: null
     training:
       summary: Trained on the large-scale synthetic TurkicOCR-Cyrillic dataset spanning Kazakh, Kyrgyz, and Russian Cyrillic text.
-      datasets: []
+      datasets: [alenisaw/turkicocr-cyrillic]
     kazakh_evidence: Purpose-built Kazakh/Kyrgyz Cyrillic recognizer, not a generic multilingual OCR system.
     metrics:
-      summary: "Reported CER — Kazakh 1.71%, Kyrgyz 1.89%, Russian 1.68% on the TurkicOCR-Cyrillic benchmark."
+      evidence_kind: task_score
+      summary: "The model card reports FP32 recognition CER of 1.71% for Kazakh, 1.89% for Kyrgyz and 1.68% for Russian on TurkicOCR-Cyrillic crops. The authors separately report 21.31% page CER with detected text on 1,000 pages from henrygagnier/kazakh-ocr."
     derivative_of: null
     base_model_id: null
     added_to_catalog: "2026-08-19"
-    last_verified: "2026-08-22"
-    notes: "Separate ONNX FP32 (alenisaw/turkicocr-svtrv2-b-onnx) and ONNX INT8 (alenisaw/turkicocr-svtrv2-b-int8) repos are format-only exports of this same model — intentionally not listed as separate rows. 2026-08-22: storage corrected 88.5MB→90.1MB against HF API usedStorage (90,102,504 bytes)."
+    last_verified: "2026-11-28"
+    notes: "Linked the synthetic training dataset and distinguished the model-card crop benchmark from the project repository’s detected-page evaluation. ONNX FP32 and INT8 are exports of this family. Storage follows the PyTorch repository size recorded in August 2026 (90,102,504 bytes)."
 
   - id: kazakh-trocr-fine-tuned
     name: Kazakh TrOCR (fine-tuned)
@@ -4877,16 +5022,17 @@ models:
       code: null
       project: null
     training:
-      summary: Trained on synthetic images rendered from the ISSAI KazPARC corpus (15.1M entries) plus a custom 4k-sample Kazakh printed dataset, with lighting/font/noise/rotation/JPEG-compression augmentation.
-      datasets: []
+      summary: Trained on synthetic printed images from thekamilya/kazakh-printed-dataset. The generator renders text sampled from issai/kazparc with variable fonts, lighting, rotation, noise and JPEG compression.
+      datasets: [thekamilya/kazakh-printed-dataset]
     kazakh_evidence: Base TrOCR model had no Kazakh support; fine-tuned specifically to recognize ә, ғ, қ, ң, ө, ұ, ү, һ, і with resized token embeddings.
     metrics:
-      summary: "Reported CER 3.7%, exact-match 48.62% on the Kazakh printed test set."
+      evidence_kind: task_score
+      summary: "The model card reports CER 3.70% and exact match 48.62% on the Kazakh Printed Dataset. It does not identify the evaluated split or sample count."
     derivative_of: null
     base_model_id: null
     added_to_catalog: "2026-08-19"
-    last_verified: "2026-08-19"
-    notes: null
+    last_verified: "2026-11-28"
+    notes: "The training dataset card lists 4,000 image/text pairs and identifies KazParC as their source text."
 
   - id: darmm-ocr-kazakh-vl-3b
     name: Darmm Kazakh OCR VL-3B
@@ -4900,7 +5046,7 @@ models:
       - name: Rakhat Zhumabek
         url: null
     organization: []
-    architecture: Qwen2.5-VL-3B-Instruct + LoRA
+    architecture: Qwen2.5-VL-3B-Instruct (merged LoRA)
     base_model: Qwen/Qwen2.5-VL-3B-Instruct
     params:
       display: "≈3.75B"
@@ -4921,12 +5067,13 @@ models:
       datasets: [Darmm/darmm-ocr-kazakh-v2]
     kazakh_evidence: Trained on Kazakh Cyrillic synthetic texts with Kazakh-specific characters and evaluated on held-out test splits.
     metrics:
-      summary: "Reported CER on test split: clean line crops 0.65%, hard line crops 0.54%, full pages 0.85%."
+      evidence_kind: task_score
+      summary: "On the synthetic Darmm/darmm-ocr-kazakh-v2 test split, the authors report CER of 0.65% on 1,000 clean line crops, 0.54% on 981 degraded line crops, and 0.85% on 500 full pages, using greedy decoding and NFC normalization."
     derivative_of: null
     base_model_id: null
     added_to_catalog: "2026-10-04"
-    last_verified: "2026-10-04"
-    notes: "Supersedes the unverified 0.3B TrOCR prototype (darmm-ocr-kazakh-cyrillic-model)."
+    last_verified: "2026-11-28"
+    notes: "The model card documents a merged checkpoint and separate crop and page test subsets. It follows the 0.3B TrOCR prototype (darmm-ocr-kazakh-cyrillic-model)."
 
   - id: qolda
     name: Qolda
@@ -4973,6 +5120,7 @@ models:
       datasets: []
     kazakh_evidence: Dedicated Kazakh-specific benchmark suites and a `kk` language tag; part of ISSAI's Qolda family targeting Kazakh users specifically.
     metrics:
+      evidence_kind: task_score
       summary: "Official Qolda family-card accuracy: KazMMLU 58.11 without thinking / 66.14 with thinking; KazCulture 53.00 without thinking / 47.45 with thinking."
     derivative_of: null
     base_model_id: null
@@ -5021,6 +5169,7 @@ models:
       datasets: []
     kazakh_evidence: All three modalities explicitly adapted to Kazakh with dedicated Kazakh text/vision/audio benchmark suites; documented as the first open tri-modal (audio+vision+language) model for Kazakh.
     metrics:
+      evidence_kind: task_score
       summary: "Official Qolda family-card accuracy for 5B/9B/34B: KazMMLU 69.27/73.04/78.98; KazCulture 44.75/56.39/62.37. These shared-table values are used for the cross-family comparison; individual Qolda-AVL cards also report a later alternate evaluation."
     derivative_of: null
     base_model_id: null
@@ -5207,6 +5356,7 @@ models:
       datasets: []
     kazakh_evidence: Explicitly adapted for Kazakh, Russian, and English text, vision, and speech with dedicated Kazakh benchmarks.
     metrics:
+      evidence_kind: task_score
       summary: "Stronger text and vision than Qolda-AVL-5B with improved ru/en ASR and speech translation; 2.7 points behind Qolda-AVL-5B on audio QA (SAKURA, SpokenMQA)."
     derivative_of: qolda-avl
     base_model_id: issai-qwen3-5-4b-kazakh-optimized-tokenizer
@@ -5256,6 +5406,7 @@ models:
         - treoa/turkic-ocr-generated-data
     kazakh_evidence: Explicitly built and evaluated as the line-detection stage for Turkic handwritten/printed OCR across Kazakh and eight other Turkic languages.
     metrics:
+      evidence_kind: task_score
       summary: "Validation (300 generated pages): IoU@0.50 F1 0.9966, IoU@0.75 F1 0.9922."
     derivative_of: null
     base_model_id: null
