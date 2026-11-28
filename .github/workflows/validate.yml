@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - "data/models.yaml"
+      - "analysis/**"
+      - ".github/workflows/validate.yml"
       - "scripts/**"
       - "README.md"
       - "assets/**"
@@ -12,6 +14,8 @@ on:
     branches: [main]
     paths:
       - "data/models.yaml"
+      - "analysis/**"
+      - ".github/workflows/validate.yml"
       - "scripts/**"
       - "README.md"
       - "assets/**"
@@ -32,6 +36,9 @@ jobs:
 
       - name: Validate data/models.yaml
         run: python scripts/validate_catalog.py
+
+      - name: Check the current analysis snapshot and evidence reviews
+        run: python analysis/analyze_models.py --check
 
       - name: Check README.md is generated from models.yaml
         run: python scripts/generate_readme.py --check

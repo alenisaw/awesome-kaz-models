@@ -1,0 +1,143 @@
+{
+  "catalog_sha256": "296efb1a3a7a96e98caf5e178461e44060ef18f2995d54aceb63bc6859b1d742",
+  "latest_catalog_verification": "2026-11-28",
+  "families": 128,
+  "with_training_datasets": 55,
+  "with_training_datasets_percent": 43.0,
+  "sections": {
+    "Speech and audio": 41,
+    "Text, NLP, and LLM": 77,
+    "Vision, OCR, and multimodal": 10
+  },
+  "tasks": {
+    "Automatic speech recognition": {
+      "families": 22,
+      "with_task_score": 15
+    },
+    "Large language model": {
+      "families": 16,
+      "with_task_score": 6
+    },
+    "Text-to-speech": {
+      "families": 16,
+      "with_task_score": 7
+    },
+    "Embeddings / dense retrieval": {
+      "families": 12,
+      "with_task_score": 6
+    },
+    "Instruction following": {
+      "families": 10,
+      "with_task_score": 5
+    },
+    "Machine translation": {
+      "families": 10,
+      "with_task_score": 1
+    },
+    "Question answering": {
+      "families": 7,
+      "with_task_score": 0
+    },
+    "Text classification": {
+      "families": 7,
+      "with_task_score": 4
+    },
+    "OCR": {
+      "families": 6,
+      "with_task_score": 5
+    },
+    "Masked language modelling / encoder": {
+      "families": 5,
+      "with_task_score": 0
+    },
+    "Text generation": {
+      "families": 5,
+      "with_task_score": 2
+    },
+    "Named entity recognition": {
+      "families": 4,
+      "with_task_score": 1
+    },
+    "Grammar correction": {
+      "families": 3,
+      "with_task_score": 2
+    },
+    "POS tagging": {
+      "families": 3,
+      "with_task_score": 1
+    },
+    "Sentiment classification": {
+      "families": 3,
+      "with_task_score": 0
+    },
+    "Audio-vision-language modelling": {
+      "families": 2,
+      "with_task_score": 2
+    },
+    "Image captioning": {
+      "families": 2,
+      "with_task_score": 0
+    },
+    "Keyword spotting": {
+      "families": 2,
+      "with_task_score": 1
+    },
+    "Morphological analysis": {
+      "families": 2,
+      "with_task_score": 1
+    },
+    "Vision-language modelling": {
+      "families": 2,
+      "with_task_score": 1
+    },
+    "Dependency parsing": {
+      "families": 1,
+      "with_task_score": 0
+    },
+    "Language identification": {
+      "families": 1,
+      "with_task_score": 0
+    },
+    "Target-speaker ASR": {
+      "families": 1,
+      "with_task_score": 1
+    },
+    "Text-to-image": {
+      "families": 1,
+      "with_task_score": 0
+    },
+    "Transliteration": {
+      "families": 1,
+      "with_task_score": 0
+    }
+  },
+  "access": {
+    "gated": 22,
+    "open": 106
+  },
+  "release_years": {
+    "2014": 1,
+    "2018": 1,
+    "2020": 1,
+    "2021": 3,
+    "2022": 2,
+    "2023": 12,
+    "2024": 11,
+    "2025": 21,
+    "2026": 74,
+    "Unknown": 2
+  },
+  "evidence_kind": {
+    "task_score": 53,
+    "evaluation_objective": 4,
+    "training_objective": 1,
+    "resource_metric": 2,
+    "context_only": 6,
+    "no_summary": 62
+  },
+  "provenance": {
+    "comparison_report": 2,
+    "source_reported": 64,
+    "unavailable": 62
+  }
+}

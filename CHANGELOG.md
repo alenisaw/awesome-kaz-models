@@ -2,6 +2,21 @@
 
 This changelog starts from the repository's initial curated release.
 
+## 2026-11-28 — New releases and training data verification
+
+### Added
+
+- [GigaAM Multilingual v2](https://huggingface.co/ai-sage/GigaAM-Multilingual-v2), a 21-language RNN-T release with Kazakh WER reported separately for full-context and streaming recognition.
+- [TilType AI 1.8.1](https://huggingface.co/andkz/TilType-AI-1.8.1), a trilingual autocomplete model distributed with FP16 weights, a tokenizer, a WebAssembly runtime and a Kazakh completion example.
+
+### Changed
+
+- Corrected access, parameter count and evaluation results for Qwen3-ASR-0.6B Kazakh. The entry now distinguishes training utterances from WER/CER on KSC2 and Alfarabi STT.
+- Identified the required base checkpoint and adapter-only download for PolynomeAI's Llama 3.1 8B kk-ru.
+- Linked training datasets for TurkicOCR, Kazakh TrOCR, Kaz-RoBERTa Conversational, Whisper Turbo KSC2 and Tilmash. Clarified KazParC's role as the text source for Kazakh TrOCR and separated the translation training data from FLoRes evaluation for Tilmash.
+- Added the evaluation scope to the OCR results for TurkicOCR, Kazakh TrOCR and Darmm OCR VL-3B, including the distinction between line crops and detected or full pages.
+- Published a [current catalog analysis](analysis/current/README.md) with searchable model, training-set and evidence fields. The [August comparisons](analysis/2026-08-23.md) retain their original scope.
+
 ## 2026-11-26 — Late-November 2026 models addition pass
 
 ### Added
